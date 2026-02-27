@@ -36,7 +36,7 @@ const Header = () => {
     >
       <div className="flex items-center justify-between px-6 md:px-12 lg:px-24 py-5">
         <Link to="/" className="text-display text-lg font-bold tracking-[0.2em]">
-          IWJ
+          FGF
         </Link>
 
         {/* Desktop Nav */}

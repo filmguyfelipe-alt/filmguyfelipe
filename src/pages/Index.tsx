@@ -33,7 +33,7 @@ const Index = () => {
       <section className="relative h-screen flex items-center overflow-hidden">
         <motion.img
           src={heroImage}
-          alt="Isaac Winn Jr. with cinema camera in mountains"
+          alt="FilmGuyFelipe — Isaac J. Winn #2 with cinema camera in mountains"
           className="absolute inset-0 w-full h-full object-cover"
           style={{ filter: "grayscale(100%) brightness(0.5)" }}
           initial={{ scale: 1.1 }}
@@ -64,9 +64,9 @@ const Index = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5 }}
           >
-            Isaac
+            Film
             <br />
-            <span className="text-foreground/60">Winn Jr.</span>
+            <span className="text-foreground/60">GuyFelipe</span>
           </motion.h1>
           <motion.div
             className="w-24 h-px bg-foreground/40 mb-8"
