@@ -15,13 +15,14 @@ const About = () => {
               About Me
             </p>
             <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-[0.85]">
-              Isaac
+              Film
               <br />
-              <span className="text-foreground/50">Winn Jr.</span>
+              <span className="text-foreground/50">GuyFelipe</span>
             </h1>
+            <p className="text-sm text-muted-foreground font-body mb-2">Isaac J. Winn #2</p>
             <div className="w-16 h-px bg-foreground/30 mb-8" />
             <p className="text-muted-foreground leading-relaxed mb-4 font-body">
-              I'm a videographer, photographer, and digital media creator from
+              I'm Isaac J. Winn #2, the creator behind FilmGuyFelipe — a videographer, photographer, and digital media creator from
               the small town of Alma, Michigan. My journey into visual
               storytelling began with 4 years of Digital Media training at Alma
               High School and Mt. Pleasant GI-TEC Center.
@@ -46,7 +47,7 @@ const About = () => {
             >
               <img
                 src={heroImage}
-                alt="Isaac Winn Jr."
+                alt="Isaac J. Winn #2 — FilmGuyFelipe"
                 className="w-full aspect-[3/4] object-cover object-top"
                 style={{ filter: "grayscale(100%)" }}
               />

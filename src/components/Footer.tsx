@@ -8,7 +8,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
           {/* Brand */}
           <div>
-            <h3 className="text-display text-lg font-bold tracking-[0.2em] mb-3">IWJ</h3>
+            <h3 className="text-display text-lg font-bold tracking-[0.2em] mb-3">FilmGuyFelipe</h3>
             <p className="text-xs text-muted-foreground font-body leading-relaxed max-w-xs">
               Videographer, photographer & digital media creator capturing motion, emotion, and adventure.
             </p>
@@ -69,7 +69,7 @@ const Footer = () => {
 
         <div className="border-t border-border mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-[10px] text-muted-foreground font-body tracking-wide">
-            © {new Date().getFullYear()} Isaac Winn Jr. All rights reserved.
+            © {new Date().getFullYear()} FilmGuyFelipe. All rights reserved.
           </p>
           <p className="text-[10px] text-muted-foreground/50 font-body tracking-wide">
             Alma, Michigan
