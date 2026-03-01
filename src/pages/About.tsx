@@ -33,24 +33,24 @@ const About = () => {
               motocross rider mid-air, or a snowboarder carving through fresh
               powder.
             </p>
-            <p className="text-muted-foreground leading-relaxed font-body">
-              Travel fuels my creativity. I've explored France, Italy, Portugal,
-              the Dominican Republic, Turks and Caicos, and the Bahamas — with
-              Switzerland, Chile, New Zealand, and Peru on my bucket list.
+            <p className="text-muted-foreground leading-relaxed font-body">Travel fuels my creativity. I've explored Italy, Portugal, the Dominican Republic, Turks and Caicos, and the Bahamas — with Switzerland, Chile, New Zealand, and France on my bucket list.
+
+
+
             </p>
           </AnimatedSection>
           <AnimatedSection delay={0.2}>
             <motion.div
               className="relative overflow-hidden"
               whileHover={{ scale: 0.98 }}
-              transition={{ duration: 0.5 }}
-            >
+              transition={{ duration: 0.5 }}>
+
               <img
                 src={heroImage}
                 alt="Isaac J. Winn #2 — FilmGuyFelipe"
                 className="w-full aspect-[3/4] object-cover object-top"
-                style={{ filter: "grayscale(100%)" }}
-              />
+                style={{ filter: "grayscale(100%)" }} />
+
               <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
             </motion.div>
           </AnimatedSection>
@@ -110,16 +110,16 @@ const About = () => {
               </h3>
               <div className="grid grid-cols-2 gap-4">
                 {[
-                  { value: "4yr", label: "Varsity Athlete" },
-                  { value: "3×", label: "State Finalist" },
-                  { value: "13th", label: "MI Div 3 Diving" },
-                  { value: "1st", label: "Regional Champion" },
-                ].map((stat, i) => (
-                  <div key={i} className="text-center p-4 bg-background/50">
+                { value: "4yr", label: "Varsity Athlete" },
+                { value: "3×", label: "State Finalist" },
+                { value: "13th", label: "MI Div 3 Diving" },
+                { value: "1st", label: "Regional Champion" }].
+                map((stat, i) =>
+                <div key={i} className="text-center p-4 bg-background/50">
                     <p className="text-2xl font-bold font-display">{stat.value}</p>
                     <p className="text-[10px] tracking-[0.15em] uppercase text-muted-foreground font-body mt-1">{stat.label}</p>
                   </div>
-                ))}
+                )}
               </div>
             </div>
           </AnimatedSection>
@@ -139,18 +139,18 @@ const About = () => {
 
           <div className="space-y-0">
             {[
-              {
-                period: "June 2023 — June 2025",
-                title: "Red Cross Lifeguard",
-                desc: "Soaring Eagle Waterpark & Hotel — Responsible for guest safety, emergency response, and maintaining a professional environment.",
-              },
-              {
-                period: "2021 — Present",
-                title: "Freelance Videographer & Photographer",
-                desc: "Weddings, sports events, travel films, and creative projects. Specializing in cinematic storytelling with professional camera and drone equipment.",
-              },
-            ].map((job, i) => (
-              <AnimatedSection key={i} delay={i * 0.15}>
+            {
+              period: "June 2023 — June 2025",
+              title: "Red Cross Lifeguard",
+              desc: "Soaring Eagle Waterpark & Hotel — Responsible for guest safety, emergency response, and maintaining a professional environment."
+            },
+            {
+              period: "2021 — Present",
+              title: "Freelance Videographer & Photographer",
+              desc: "Weddings, sports events, travel films, and creative projects. Specializing in cinematic storytelling with professional camera and drone equipment."
+            }].
+            map((job, i) =>
+            <AnimatedSection key={i} delay={i * 0.15}>
                 <div className="border-l-2 border-border pl-8 pb-12 last:pb-0 relative hover:border-foreground/40 transition-colors duration-500">
                   <div className="absolute left-[-5px] top-0 w-2 h-2 rounded-full bg-foreground/60" />
                   <p className="text-[10px] tracking-[0.3em] text-muted-foreground uppercase font-body mb-2">
@@ -162,7 +162,7 @@ const About = () => {
                   </p>
                 </div>
               </AnimatedSection>
-            ))}
+            )}
           </div>
 
           <AnimatedSection>
@@ -175,8 +175,8 @@ const About = () => {
           </AnimatedSection>
         </div>
       </section>
-    </div>
-  );
+    </div>);
+
 };
 
 export default About;
