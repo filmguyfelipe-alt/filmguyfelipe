@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import fgfLogo from "@/assets/fgf-logo.png";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navItems = [
@@ -36,8 +35,8 @@ const Header = () => {
       }`}
     >
       <div className="flex items-center justify-between px-6 md:px-12 lg:px-24 py-5">
-        <Link to="/" className="flex items-center">
-          <img src={fgfLogo} alt="FilmGuyFelipe" className="h-16 w-auto invert" />
+        <Link to="/" className="text-display text-lg font-bold tracking-[0.2em]">
+          FGF
         </Link>
 
         {/* Desktop Nav */}
