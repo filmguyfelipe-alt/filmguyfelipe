@@ -50,7 +50,7 @@ const Index = () => {
           transition={{ duration: 1.5, delay: 1 }}
         />
 
-        <div className="relative z-10 px-6 md:px-12 lg:px-24 max-w-4xl flex flex-col items-center mx-auto text-center">
+        <div className="relative z-10 px-6 md:px-12 lg:px-24 max-w-4xl flex flex-col items-center mx-auto text-center mt-32 md:mt-40">
           <motion.p
             className="text-xs tracking-[0.4em] text-muted-foreground mb-6 font-body uppercase"
             initial={{ opacity: 0, x: -20 }}
@@ -62,7 +62,7 @@ const Index = () => {
           <motion.img
             src={logo}
             alt="FilmGuyFelipe"
-            className="h-[30rem] md:h-[40rem] lg:h-[56rem] w-auto mb-8"
+            className="h-[15rem] md:h-[20rem] lg:h-[28rem] w-auto mb-8"
             initial={{ opacity: 0, y: 60 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5 }}
