@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, Play } from "lucide-react";
-import logo from "@/assets/filmguyfelipe-logo.png";
 import heroImage from "@/assets/hero-photographer.jpg";
 import weddingImg from "@/assets/portfolio-wedding.jpg";
 import motocrossImg from "@/assets/portfolio-motocross.jpg";
@@ -59,15 +58,14 @@ const Index = () => {
           >
             Videographer · Photographer · Creator
           </motion.p>
-          <motion.img
-            src={logo}
-            alt="FilmGuyFelipe"
-            className="w-[70vw] md:w-[55vw] lg:w-[50vw] h-auto mb-8"
+          <motion.h1
+            className="text-6xl md:text-8xl lg:text-9xl font-bold leading-[0.85] mb-8"
             initial={{ opacity: 0, y: 60 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5 }}
-            style={{ filter: "invert(1)" }}
-          />
+          >
+            FilmGuyFelipe
+          </motion.h1>
           <motion.div
             className="w-24 h-px bg-foreground/40 mb-8"
             initial={{ scaleX: 0 }}
