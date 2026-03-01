@@ -50,7 +50,7 @@ const Index = () => {
           transition={{ duration: 1.5, delay: 1 }}
         />
 
-        <div className="relative z-10 px-6 md:px-12 lg:px-24 max-w-4xl flex flex-col items-center mx-auto text-center mt-32 md:mt-40">
+        <div className="relative z-10 px-6 md:px-12 lg:px-24 max-w-4xl flex flex-col items-center mx-auto text-center">
           <motion.p
             className="text-xs tracking-[0.4em] text-muted-foreground mb-6 font-body uppercase"
             initial={{ opacity: 0, x: -20 }}
@@ -62,7 +62,7 @@ const Index = () => {
           <motion.img
             src={logo}
             alt="FilmGuyFelipe"
-            className="h-[15rem] md:h-[20rem] lg:h-[28rem] w-auto mb-8"
+            className="h-[30rem] md:h-[40rem] lg:h-[56rem] w-auto mb-8"
             initial={{ opacity: 0, y: 60 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5 }}
@@ -120,7 +120,7 @@ const Index = () => {
         <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4">
           {stats.map((stat, i) => (
             <AnimatedSection key={i} delay={i * 0.1}>
-              <div className="text-center py-14 md:py-20 border-r border-border last:border-r-0">
+              <div className="text-center py-10 md:py-14 border-r border-border last:border-r-0">
                 <p className="text-3xl md:text-4xl font-bold font-display tracking-wider mb-2">{stat.value}</p>
                 <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground font-body">{stat.label}</p>
               </div>
@@ -131,7 +131,7 @@ const Index = () => {
 
       {/* About Preview */}
       <section className="section-padding">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-20 lg:gap-32 items-center">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 lg:gap-24 items-center">
           <AnimatedSection>
             <p className="text-xs tracking-[0.4em] text-muted-foreground mb-4 font-body uppercase">
               About
@@ -232,7 +232,7 @@ const Index = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="relative py-40 md:py-52 overflow-hidden">
+      <section className="relative py-32 md:py-44 overflow-hidden">
         <img
           src={droneImg}
           alt="Cinematic aerial"
