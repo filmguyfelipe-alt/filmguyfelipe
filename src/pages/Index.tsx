@@ -9,6 +9,7 @@ import droneImg from "@/assets/portfolio-drone.jpg";
 import familyImg from "@/assets/portfolio-family.jpg";
 import travelImg from "@/assets/portfolio-travel.jpg";
 import AnimatedSection from "@/components/AnimatedSection";
+import logo from "@/assets/filmguyfelipe-logo.png";
 
 const featuredWork = [
   { title: "Weddings", image: weddingImg, category: "Photography" },
@@ -58,14 +59,14 @@ const Index = () => {
           >
             Videographer · Photographer · Creator
           </motion.p>
-          <motion.h1
-            className="text-6xl md:text-8xl lg:text-9xl font-bold leading-[0.85] mb-8"
+          <motion.img
+            src={logo}
+            alt="FilmGuyFelipe"
+            className="h-20 md:h-28 lg:h-36 w-auto mb-8"
             initial={{ opacity: 0, y: 60 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5 }}
-          >
-            FilmGuyFelipe
-          </motion.h1>
+          />
           <motion.div
             className="w-24 h-px bg-foreground/40 mb-8"
             initial={{ scaleX: 0 }}
