@@ -32,15 +32,7 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
       <section className="relative h-screen flex items-center overflow-hidden">
-        <motion.img
-          src={heroImage}
-          alt="FilmGuyFelipe — Isaac J. Winn #2 with cinema camera in mountains"
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ filter: "grayscale(100%) brightness(0.5)" }}
-          initial={{ scale: 1.1 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 1.8, ease: "easeOut" }}
-        />
+        <div className="absolute inset-0 w-full h-full bg-background" />
         <div className="cinematic-overlay" />
         
         {/* Decorative line */}
@@ -62,7 +54,7 @@ const Index = () => {
           <motion.img
             src={logo}
             alt="FilmGuyFelipe"
-            className="h-[30rem] md:h-[40rem] lg:h-[56rem] w-auto mb-8 mt-24 md:mt-32"
+            className="h-[21rem] md:h-[28rem] lg:h-[39rem] w-auto object-contain mb-8 mt-24 md:mt-32"
             initial={{ opacity: 0, y: 60 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5 }}
