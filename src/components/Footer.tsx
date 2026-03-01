@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Instagram, Facebook, Youtube } from "lucide-react";
+import logo from "@/assets/filmguyfelipe-logo.png";
 
 const Footer = () => {
   return (
@@ -8,7 +9,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
           {/* Brand */}
           <div>
-            <h3 className="text-display text-lg font-bold tracking-[0.2em] mb-3">FilmGuyFelipe</h3>
+            <img src={logo} alt="FilmGuyFelipe" className="h-8 w-auto mb-3" style={{ filter: "invert(1)" }} />
             <p className="text-xs text-muted-foreground font-body leading-relaxed max-w-xs">
               Videographer, photographer & digital media creator capturing motion, emotion, and adventure.
             </p>
