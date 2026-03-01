@@ -37,7 +37,7 @@ const Header = () => {
     >
       <div className="flex items-center justify-between px-6 md:px-12 lg:px-24 py-5">
         <Link to="/">
-          <img src={logo} alt="FilmGuyFelipe" className="h-[5.25rem] w-auto mt-6" />
+          <img src={logo} alt="FilmGuyFelipe" className="h-[5.25rem] w-auto self-end" />
         </Link>
 
         {/* Desktop Nav */}
