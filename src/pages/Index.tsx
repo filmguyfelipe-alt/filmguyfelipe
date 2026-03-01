@@ -120,7 +120,7 @@ const Index = () => {
         <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4">
           {stats.map((stat, i) => (
             <AnimatedSection key={i} delay={i * 0.1}>
-              <div className="text-center py-10 md:py-14 border-r border-border last:border-r-0">
+              <div className="text-center py-14 md:py-20 border-r border-border last:border-r-0">
                 <p className="text-3xl md:text-4xl font-bold font-display tracking-wider mb-2">{stat.value}</p>
                 <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground font-body">{stat.label}</p>
               </div>
@@ -131,7 +131,7 @@ const Index = () => {
 
       {/* About Preview */}
       <section className="section-padding">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 lg:gap-24 items-center">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-20 lg:gap-32 items-center">
           <AnimatedSection>
             <p className="text-xs tracking-[0.4em] text-muted-foreground mb-4 font-body uppercase">
               About
@@ -232,7 +232,7 @@ const Index = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="relative py-32 md:py-44 overflow-hidden">
+      <section className="relative py-40 md:py-52 overflow-hidden">
         <img
           src={droneImg}
           alt="Cinematic aerial"
