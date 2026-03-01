@@ -64,9 +64,7 @@ const Index = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5 }}
           >
-            Film
-            <br />
-            <span className="text-foreground/60">GuyFelipe</span>
+            FilmGuyFelipe
           </motion.h1>
           <motion.div
             className="w-24 h-px bg-foreground/40 mb-8"
