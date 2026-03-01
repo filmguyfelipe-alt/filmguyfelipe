@@ -50,7 +50,7 @@ const Index = () => {
           transition={{ duration: 1.5, delay: 1 }}
         />
 
-        <div className="relative z-10 px-6 md:px-12 lg:px-24 max-w-4xl">
+        <div className="relative z-10 px-6 md:px-12 lg:px-24 max-w-4xl flex flex-col items-center mx-auto text-center">
           <motion.p
             className="text-xs tracking-[0.4em] text-muted-foreground mb-6 font-body uppercase"
             initial={{ opacity: 0, x: -20 }}
