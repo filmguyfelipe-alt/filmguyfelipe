@@ -62,7 +62,7 @@ const Index = () => {
           <motion.img
             src={logo}
             alt="FilmGuyFelipe"
-            className="h-20 md:h-28 lg:h-36 w-auto mb-8"
+            className="h-60 md:h-80 lg:h-[28rem] w-auto mb-8"
             initial={{ opacity: 0, y: 60 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5 }}
