@@ -36,6 +36,9 @@
 
     --radius: 0.25rem;
 
+    --purple-accent: 270 50% 60%;
+    --purple-accent-foreground: 270 50% 95%;
+
     --sidebar-background: 0 0% 5%;
     --sidebar-foreground: 0 0% 95%;
     --sidebar-primary: 0 0% 100%;

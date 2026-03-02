@@ -24,6 +24,8 @@ const Footer = () => {
                 { label: "About", path: "/about" },
                 { label: "Portfolio", path: "/portfolio" },
                 { label: "Services", path: "/services" },
+                { label: "Feed", path: "/feed" },
+                { label: "Calendar", path: "/calendar" },
                 { label: "Contact", path: "/contact" },
               ].map((item) => (
                 <Link

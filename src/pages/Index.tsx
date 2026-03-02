@@ -1,14 +1,18 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, Play } from "lucide-react";
-import heroImage from "@/assets/hero-photographer.jpg";
+import { ArrowRight } from "lucide-react";
+import heroMountains from "@/assets/hero-mountains.jpg";
 import weddingImg from "@/assets/portfolio-wedding.jpg";
 import motocrossImg from "@/assets/portfolio-motocross.jpg";
 import snowboardImg from "@/assets/portfolio-snowboard.jpg";
 import droneImg from "@/assets/portfolio-drone.jpg";
 import familyImg from "@/assets/portfolio-family.jpg";
 import travelImg from "@/assets/portfolio-travel.jpg";
+import bgWedding from "@/assets/bg-wedding.jpg";
+import bgSports from "@/assets/bg-sports.jpg";
 import AnimatedSection from "@/components/AnimatedSection";
+import VideoShowcase from "@/components/VideoShowcase";
+import ReviewsSection from "@/components/ReviewsSection";
 import logo from "@/assets/filmguyfelipe-logo.png";
 
 const featuredWork = [
@@ -30,11 +34,18 @@ const stats = [
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
-      {/* Hero Section */}
+      {/* Hero Section with Mountain Background */}
       <section className="relative h-screen flex items-center overflow-hidden">
-        <div className="absolute inset-0 w-full h-full bg-background" />
+        <img
+          src={heroMountains}
+          alt="Colorado mountains"
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{ filter: "brightness(0.35)" }}
+        />
+        {/* Purple accent gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[hsl(270_50%_20%/0.3)] via-transparent to-background" />
         <div className="cinematic-overlay" />
-        
+
         {/* Decorative line */}
         <motion.div
           className="absolute left-6 md:left-12 lg:left-24 top-1/2 -translate-y-1/2 w-px h-0 bg-foreground/20"
@@ -121,67 +132,71 @@ const Index = () => {
         </div>
       </section>
 
-      {/* About Preview */}
-      <section className="section-padding">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 lg:gap-24 items-center">
-          <AnimatedSection>
-            <p className="text-xs tracking-[0.4em] text-muted-foreground mb-4 font-body uppercase">
-              About
-            </p>
-            <h2 className="text-4xl md:text-6xl font-bold mb-6 leading-[0.9]">
-              Visual
-              <br />
-              <span className="text-foreground/50">Storyteller</span>
-            </h2>
-            <div className="w-16 h-px bg-foreground/30 mb-8" />
-            <p className="text-muted-foreground leading-relaxed mb-4 font-body">
-              Based in Alma, Michigan, I'm a 2025 graduate of Alma High School
-              with 4 years of Digital Media experience. Licensed drone pilot
-              with a passion for cinematic storytelling across weddings, sports,
-              and travel.
-            </p>
-            <p className="text-muted-foreground leading-relaxed mb-10 font-body">
-              From motocross tracks to mountain peaks, I capture the raw energy
-              and emotion of every moment.
-            </p>
-            <Link to="/about" className="btn-cinematic group inline-flex">
-              Read More
-              <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </AnimatedSection>
-          <AnimatedSection delay={0.2}>
-            <div className="grid grid-cols-2 gap-4">
-              <motion.div
-                className="overflow-hidden"
-                whileHover={{ scale: 0.98 }}
-                transition={{ duration: 0.4 }}
-              >
-                <img
-                  src={snowboardImg}
-                  alt="Snowboard photography"
-                  className="w-full aspect-[3/4] object-cover hover:scale-105 transition-transform duration-700"
-                  style={{ filter: "grayscale(100%)" }}
-                />
-              </motion.div>
-              <motion.div
-                className="overflow-hidden mt-12"
-                whileHover={{ scale: 0.98 }}
-                transition={{ duration: 0.4 }}
-              >
-                <img
-                  src={motocrossImg}
-                  alt="Motocross photography"
-                  className="w-full aspect-[3/4] object-cover hover:scale-105 transition-transform duration-700"
-                  style={{ filter: "grayscale(100%)" }}
-                />
-              </motion.div>
-            </div>
-          </AnimatedSection>
+      {/* About Preview with B&W wedding background */}
+      <section className="relative overflow-hidden">
+        <img
+          src={bgWedding}
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{ filter: "grayscale(100%) brightness(0.15)" }}
+        />
+        <div className="absolute inset-0 bg-background/70" />
+        <div className="relative section-padding">
+          <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 lg:gap-24 items-center">
+            <AnimatedSection>
+              <p className="text-xs tracking-[0.4em] text-muted-foreground mb-4 font-body uppercase">
+                About
+              </p>
+              <h2 className="text-4xl md:text-6xl font-bold mb-6 leading-[0.9]">
+                Visual
+                <br />
+                <span className="text-foreground/50">Storyteller</span>
+              </h2>
+              <div className="w-16 h-px bg-foreground/30 mb-8" />
+              <p className="text-muted-foreground leading-relaxed mb-4 font-body">
+                Based in Alma, Michigan, I'm a 2025 graduate of Alma High School
+                with 4 years of Digital Media experience. Licensed drone pilot
+                with a passion for cinematic storytelling across weddings, sports,
+                and travel.
+              </p>
+              <p className="text-muted-foreground leading-relaxed mb-10 font-body">
+                From motocross tracks to mountain peaks, I capture the raw energy
+                and emotion of every moment.
+              </p>
+              <Link to="/about" className="btn-cinematic group inline-flex">
+                Read More
+                <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </AnimatedSection>
+            <AnimatedSection delay={0.2}>
+              <div className="grid grid-cols-2 gap-4">
+                <motion.div className="overflow-hidden" whileHover={{ scale: 0.98 }} transition={{ duration: 0.4 }}>
+                  <img
+                    src={snowboardImg}
+                    alt="Snowboard photography"
+                    className="w-full aspect-[3/4] object-cover hover:scale-105 transition-transform duration-700"
+                    style={{ filter: "grayscale(100%)" }}
+                  />
+                </motion.div>
+                <motion.div className="overflow-hidden mt-12" whileHover={{ scale: 0.98 }} transition={{ duration: 0.4 }}>
+                  <img
+                    src={motocrossImg}
+                    alt="Motocross photography"
+                    className="w-full aspect-[3/4] object-cover hover:scale-105 transition-transform duration-700"
+                    style={{ filter: "grayscale(100%)" }}
+                  />
+                </motion.div>
+              </div>
+            </AnimatedSection>
+          </div>
         </div>
       </section>
 
+      {/* Video Showcase */}
+      <VideoShowcase />
+
       {/* Featured Work */}
-      <section className="section-padding bg-card">
+      <section className="section-padding">
         <div className="max-w-7xl mx-auto">
           <AnimatedSection>
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
@@ -205,10 +220,7 @@ const Index = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {featuredWork.map((work, i) => (
               <AnimatedSection key={i} delay={i * 0.1}>
-                <Link
-                  to="/portfolio"
-                  className="portfolio-card group aspect-[4/5] block"
-                >
+                <Link to="/portfolio" className="portfolio-card group aspect-[4/5] block">
                   <img src={work.image} alt={work.title} />
                   <div className="portfolio-card-overlay">
                     <p className="text-[10px] tracking-[0.3em] text-foreground/60 uppercase font-body mb-1">
@@ -223,15 +235,18 @@ const Index = () => {
         </div>
       </section>
 
-      {/* CTA Section */}
+      {/* Reviews Section */}
+      <ReviewsSection />
+
+      {/* CTA Section with B&W sports background */}
       <section className="relative py-32 md:py-44 overflow-hidden">
         <img
-          src={droneImg}
-          alt="Cinematic aerial"
+          src={bgSports}
+          alt="Action sports"
           className="absolute inset-0 w-full h-full object-cover"
-          style={{ filter: "grayscale(100%) brightness(0.3)" }}
+          style={{ filter: "grayscale(100%) brightness(0.25)" }}
         />
-        <div className="cinematic-overlay-bottom" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
         <AnimatedSection>
           <div className="relative z-10 text-center max-w-2xl mx-auto px-6">
             <p className="text-xs tracking-[0.4em] text-muted-foreground mb-6 font-body uppercase">
@@ -240,7 +255,7 @@ const Index = () => {
             <h2 className="text-4xl md:text-6xl font-bold mb-8 leading-[0.9]">
               Let's Create
               <br />
-              Something <span className="text-foreground/50">Cinematic</span>
+              Something <span className="text-[hsl(var(--purple-accent))]">Cinematic</span>
             </h2>
             <div className="w-16 h-px bg-foreground/30 mx-auto mb-8" />
             <p className="text-muted-foreground mb-12 font-body">
