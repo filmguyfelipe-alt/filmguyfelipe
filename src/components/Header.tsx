@@ -11,6 +11,7 @@ const navItems = [
   { label: "Services", path: "/services" },
   { label: "Feed", path: "/feed" },
   { label: "Calendar", path: "/calendar" },
+  { label: "Socials", path: "/socials" },
   { label: "Contact", path: "/contact" },
 ];
 
@@ -51,8 +52,7 @@ const Header = () => {
           <img src={logo} alt="FilmGuyFelipe" className="h-[5.25rem] w-auto self-end" />
         </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-10">
+        <nav className="hidden md:flex items-center gap-8">
           {navItems.map((item) => (
             <Link
               key={item.path}
@@ -68,7 +68,6 @@ const Header = () => {
           ))}
         </nav>
 
-        {/* Contact CTA */}
         <Link
           to="/contact"
           className="hidden md:inline-flex text-[10px] tracking-[0.25em] uppercase font-body border border-border px-5 py-2.5 text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-all duration-300"
@@ -76,7 +75,6 @@ const Header = () => {
           Book Now
         </Link>
 
-        {/* Mobile Toggle */}
         <button
           onClick={() => setIsOpen(!isOpen)}
           className="md:hidden text-foreground w-10 h-10 flex items-center justify-center"
@@ -85,7 +83,6 @@ const Header = () => {
         </button>
       </div>
 
-      {/* Mobile Nav */}
       <AnimatePresence>
         {isOpen && (
           <motion.nav

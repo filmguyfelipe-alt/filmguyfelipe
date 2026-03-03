@@ -9,21 +9,13 @@ interface CalendarDay {
   status: DayStatus;
 }
 
-// Customize these entries to mark your booked/limited days
+// ===== CUSTOMIZE YOUR BOOKED/LIMITED DAYS HERE =====
+// Add entries to mark specific dates. Any date not listed defaults to "available".
 const initialBookedDays: CalendarDay[] = [
-  { date: "2026-03-07", status: "booked" },
-  { date: "2026-03-08", status: "booked" },
-  { date: "2026-03-14", status: "limited" },
-  { date: "2026-03-21", status: "booked" },
-  { date: "2026-03-22", status: "booked" },
-  { date: "2026-03-28", status: "limited" },
-  { date: "2026-04-04", status: "booked" },
-  { date: "2026-04-05", status: "booked" },
-  { date: "2026-04-11", status: "limited" },
-  { date: "2026-04-18", status: "booked" },
-  { date: "2026-04-25", status: "booked" },
-  { date: "2026-04-26", status: "booked" },
+  // Example: { date: "2026-03-07", status: "booked" },
+  // Example: { date: "2026-03-14", status: "limited" },
 ];
+// ===== END CUSTOMIZABLE SECTION =====
 
 const statusColors: Record<DayStatus, string> = {
   available: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
@@ -115,7 +107,6 @@ const CalendarPage = () => {
 
           <AnimatedSection delay={0.2}>
             <div className="border border-border p-6 md:p-10">
-              {/* Month nav */}
               <div className="flex items-center justify-between mb-8">
                 <button onClick={prevMonth} className="text-muted-foreground hover:text-foreground transition-colors text-sm font-body">
                   ← Prev
@@ -128,7 +119,6 @@ const CalendarPage = () => {
                 </button>
               </div>
 
-              {/* Day headers */}
               <div className="grid grid-cols-7 gap-2 mb-2">
                 {DAYS_OF_WEEK.map((d) => (
                   <div key={d} className="text-center text-[10px] tracking-[0.2em] uppercase text-muted-foreground font-body py-2">
@@ -137,7 +127,6 @@ const CalendarPage = () => {
                 ))}
               </div>
 
-              {/* Days grid */}
               <div className="grid grid-cols-7 gap-2">
                 {Array.from({ length: firstDay }).map((_, i) => (
                   <div key={`empty-${i}`} />
