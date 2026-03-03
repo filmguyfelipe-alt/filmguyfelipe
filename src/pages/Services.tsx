@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Camera, Video, Plane, Share2, ArrowRight, Check, Send } from "lucide-react";
+import { Camera, Video, Plane, Share2, ArrowRight, Check, Send, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import AnimatedSection from "@/components/AnimatedSection";
 import bgSports from "@/assets/bg-sports.jpg";
@@ -101,6 +101,17 @@ const packages = [
   },
 ];
 
+// ===== CUSTOMIZE YOUR DEAL OF THE WEEK HERE =====
+const dealOfTheWeek = {
+  title: "Deal of the Week",
+  subtitle: "Limited Time Offer",
+  description: "Book a full wedding photography + videography package and receive a FREE drone aerial session. Perfect for capturing your special day from every angle.",
+  originalPrice: "$1,500",
+  dealPrice: "$1,100",
+  validUntil: "Limited availability — book now!",
+};
+// ===== END CUSTOMIZABLE SECTION =====
+
 const Services = () => {
   const { toast } = useToast();
   const [quoteForm, setQuoteForm] = useState({
@@ -136,6 +147,38 @@ const Services = () => {
               I bring storytelling, attention to detail, and manual camera
               expertise to every project.
             </p>
+          </AnimatedSection>
+
+          {/* Deal of the Week */}
+          <AnimatedSection delay={0.05}>
+            <motion.div
+              className="mb-16 border-2 border-[hsl(var(--purple-accent))] p-8 md:p-12 relative overflow-hidden"
+              whileHover={{ y: -2 }}
+              transition={{ duration: 0.3 }}
+            >
+              <div className="absolute top-0 right-0 bg-[hsl(var(--purple-accent))] text-background text-[10px] tracking-[0.2em] uppercase font-body px-6 py-2 flex items-center gap-2">
+                <Sparkles size={12} />
+                {dealOfTheWeek.subtitle}
+              </div>
+              <div className="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                  <p className="text-xs tracking-[0.4em] text-[hsl(var(--purple-accent))] mb-3 font-body uppercase">
+                    {dealOfTheWeek.title}
+                  </p>
+                  <h2 className="text-3xl md:text-4xl font-bold mb-4 leading-[0.9]">
+                    {dealOfTheWeek.description}
+                  </h2>
+                  <p className="text-sm text-muted-foreground font-body">{dealOfTheWeek.validUntil}</p>
+                </div>
+                <div className="text-center md:text-right">
+                  <p className="text-lg text-muted-foreground line-through font-body mb-1">{dealOfTheWeek.originalPrice}</p>
+                  <p className="text-5xl md:text-6xl font-bold text-[hsl(var(--purple-accent))]">{dealOfTheWeek.dealPrice}</p>
+                  <Link to="/contact" className="btn-cinematic-filled mt-6 inline-flex">
+                    Claim This Deal
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
           </AnimatedSection>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -224,7 +267,7 @@ const Services = () => {
             </div>
           </div>
 
-          {/* Free Quote Section with B&W background */}
+          {/* Free Quote Section */}
           <div className="mt-24 relative overflow-hidden border border-border">
             <img
               src={bgSports}
@@ -318,7 +361,7 @@ const Services = () => {
             </div>
           </div>
 
-          {/* Skills highlight */}
+          {/* Skills */}
           <AnimatedSection>
             <div className="mt-24 border border-border p-10 md:p-16">
               <div className="text-center mb-12">

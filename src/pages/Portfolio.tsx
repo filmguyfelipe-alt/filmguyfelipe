@@ -1,40 +1,98 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
-import weddingImg from "@/assets/portfolio-wedding.jpg";
-import motocrossImg from "@/assets/portfolio-motocross.jpg";
-import snowboardImg from "@/assets/portfolio-snowboard.jpg";
-import droneImg from "@/assets/portfolio-drone.jpg";
-import familyImg from "@/assets/portfolio-family.jpg";
-import travelImg from "@/assets/portfolio-travel.jpg";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
 
-const categories = [
-  "All",
-  "Weddings",
-  "Motocross",
-  "Ski & Snowboard",
-  "Family & Portraits",
-  "Travel",
-  "Drone Work",
-];
+interface PortfolioImage {
+  src: string;
+  alt: string;
+}
 
-const portfolioItems = [
-  { title: "Golden Hour Wedding", image: weddingImg, category: "Weddings", description: "Capturing love in warm light" },
-  { title: "Track Day", image: motocrossImg, category: "Motocross", description: "High-speed action photography" },
-  { title: "Powder Day", image: snowboardImg, category: "Ski & Snowboard", description: "Fresh tracks in the backcountry" },
-  { title: "Mountain Aerials", image: droneImg, category: "Drone Work", description: "Drone footage of mountain roads" },
-  { title: "Fall Family Session", image: familyImg, category: "Family & Portraits", description: "Candid family moments" },
-  { title: "European Streets", image: travelImg, category: "Travel", description: "Exploring old-world architecture" },
+interface Category {
+  title: string;
+  images: PortfolioImage[];
+}
+
+// ===== CUSTOMIZE YOUR PORTFOLIO CATEGORIES AND IMAGES HERE =====
+const categories: Category[] = [
+  {
+    title: "Weddings",
+    images: [
+      { src: "https://i.postimg.cc/XXZWmyQN/IMG-8255.jpg", alt: "Wedding 1" },
+      { src: "https://i.postimg.cc/5jHJTFnb/IMG-8280.jpg", alt: "Wedding 2" },
+      { src: "https://i.postimg.cc/c6KW28XN/IMG-8301.jpg", alt: "Wedding 3" },
+      { src: "https://i.postimg.cc/c6KW28Xg/IMG-8321.jpg", alt: "Wedding 4" },
+      { src: "https://i.postimg.cc/5jHJTFnz/IMG-8334.jpg", alt: "Wedding 5" },
+      { src: "https://i.postimg.cc/Jty8vBPZ/IMG-8337.jpg", alt: "Wedding 6" },
+      { src: "https://i.postimg.cc/WtDVCJX3/IMG-8359.jpg", alt: "Wedding 7" },
+    ],
+  },
+  {
+    title: "Dirtbikes",
+    images: [
+      { src: "https://i.postimg.cc/rKxD6HQG/IMG-8468.jpg", alt: "Dirtbike 1" },
+      { src: "https://i.postimg.cc/TpgK8sCJ/IMG-8485.jpg", alt: "Dirtbike 2" },
+      { src: "https://i.postimg.cc/ppzmNSqp/IMG-8487.jpg", alt: "Dirtbike 3" },
+      { src: "https://i.postimg.cc/qzyNfFjL/IMG-8497.jpg", alt: "Dirtbike 4" },
+      { src: "https://i.postimg.cc/bskZX53H/IMG-8500.jpg", alt: "Dirtbike 5" },
+    ],
+  },
+  {
+    title: "Seniors / Homecoming / Prom",
+    images: [
+      { src: "https://i.postimg.cc/5YWxm9MM/IMG-8519.jpg", alt: "Senior 1" },
+      { src: "https://i.postimg.cc/9RPcg3W3/IMG-8537.jpg", alt: "Senior 2" },
+      { src: "https://i.postimg.cc/k6N7Yr71/IMG-8543.jpg", alt: "Senior 3" },
+      { src: "https://i.postimg.cc/34j3fM3s/IMG-8551.jpg", alt: "Senior 4" },
+      { src: "https://i.postimg.cc/34j3fMKT/IMG-8590.jpg", alt: "Senior 5" },
+      { src: "https://i.postimg.cc/5Y5fKcx1/IMG-8612.jpg", alt: "Senior 6" },
+      { src: "https://i.postimg.cc/Q9gjYLXx/IMG-8620.jpg", alt: "Senior 7" },
+      { src: "https://i.postimg.cc/njKnS8Hh/IMG-8622.jpg", alt: "Senior 8" },
+      { src: "https://i.postimg.cc/r0GqZ68s/IMG-8626.jpg", alt: "Senior 9" },
+      { src: "https://i.postimg.cc/RJM4jPFM/IMG-8630.jpg", alt: "Senior 10" },
+    ],
+  },
+  {
+    title: "Exploring Countries",
+    images: [
+      { src: "https://i.postimg.cc/94FPQ2nB/IMG-8039.jpg", alt: "Travel 1" },
+      { src: "https://i.postimg.cc/d7tRVFxm/IMG-8051.jpg", alt: "Travel 2" },
+      { src: "https://i.postimg.cc/sBDPgzNS/IMG-8082.jpg", alt: "Travel 3" },
+      { src: "https://i.postimg.cc/87bBGctt/IMG-8091.jpg", alt: "Travel 4" },
+      { src: "https://i.postimg.cc/5HN52JRn/IMG-8127.jpg", alt: "Travel 5" },
+      { src: "https://i.postimg.cc/Z9KP5mMD/IMG-8130.jpg", alt: "Travel 6" },
+      { src: "https://i.postimg.cc/cK47LWbV/IMG-8180.jpg", alt: "Travel 7" },
+      { src: "https://i.postimg.cc/QBxgdDzL/IMG-8203.jpg", alt: "Travel 8" },
+      { src: "https://i.postimg.cc/XZ7KYWPW/IMG-8214.jpg", alt: "Travel 9" },
+      { src: "https://i.postimg.cc/nsR4sWyy/IMG-8218.jpg", alt: "Travel 10" },
+    ],
+  },
 ];
+// ===== END CUSTOMIZABLE SECTION =====
 
 const Portfolio = () => {
-  const [active, setActive] = useState("All");
+  const [lightbox, setLightbox] = useState<{ catIdx: number; imgIdx: number } | null>(null);
 
-  const filtered =
-    active === "All"
-      ? portfolioItems
-      : portfolioItems.filter((item) => item.category === active);
+  const allImages = categories.flatMap((cat, catIdx) =>
+    cat.images.map((img, imgIdx) => ({ ...img, catIdx, imgIdx }))
+  );
+
+  const openLightbox = (catIdx: number, imgIdx: number) => {
+    setLightbox({ catIdx, imgIdx });
+  };
+
+  const closeLightbox = () => setLightbox(null);
+
+  const currentFlatIndex = lightbox
+    ? allImages.findIndex((i) => i.catIdx === lightbox.catIdx && i.imgIdx === lightbox.imgIdx)
+    : -1;
+
+  const navigateLightbox = (dir: number) => {
+    if (currentFlatIndex < 0) return;
+    const next = (currentFlatIndex + dir + allImages.length) % allImages.length;
+    const item = allImages[next];
+    setLightbox({ catIdx: item.catIdx, imgIdx: item.imgIdx });
+  };
 
   return (
     <div className="min-h-screen bg-background pt-20">
@@ -45,88 +103,90 @@ const Portfolio = () => {
               My Work
             </p>
             <h1 className="text-5xl md:text-7xl font-bold mb-4 leading-[0.85]">
-              Port
-              <span className="text-foreground/50">folio</span>
+              Port<span className="text-foreground/50">folio</span>
             </h1>
-            <div className="w-16 h-px bg-foreground/30 mb-12" />
+            <div className="w-16 h-px bg-foreground/30 mb-16" />
           </AnimatedSection>
 
-          {/* Category Filter */}
-          <AnimatedSection delay={0.15}>
-            <div className="flex flex-wrap gap-2 mb-14">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setActive(cat)}
-                  className={`text-[10px] tracking-[0.25em] uppercase font-body px-5 py-2.5 border transition-all duration-300 ${
-                    active === cat
-                      ? "bg-foreground text-background border-foreground"
-                      : "border-border text-muted-foreground hover:text-foreground hover:border-foreground/50"
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
+          {categories.map((cat, catIdx) => (
+            <div key={cat.title} className="mb-20 last:mb-0">
+              <AnimatedSection>
+                <h2 className="text-2xl md:text-4xl font-bold mb-8">
+                  {cat.title}
+                </h2>
+                <div className="w-12 h-px bg-foreground/20 mb-8" />
+              </AnimatedSection>
+
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                {cat.images.map((img, imgIdx) => (
+                  <AnimatedSection key={imgIdx} delay={imgIdx * 0.05}>
+                    <motion.div
+                      className="relative overflow-hidden cursor-pointer group aspect-[4/5]"
+                      whileHover={{ scale: 0.98 }}
+                      transition={{ duration: 0.3 }}
+                      onClick={() => openLightbox(catIdx, imgIdx)}
+                    >
+                      <img
+                        src={img.src}
+                        alt={img.alt}
+                        className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
+                        loading="lazy"
+                        style={{ filter: "grayscale(100%)" }}
+                        onMouseEnter={(e) => (e.currentTarget.style.filter = "grayscale(30%)")}
+                        onMouseLeave={(e) => (e.currentTarget.style.filter = "grayscale(100%)")}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    </motion.div>
+                  </AnimatedSection>
+                ))}
+              </div>
             </div>
-          </AnimatedSection>
-
-          {/* Grid */}
-          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <AnimatePresence mode="popLayout">
-              {filtered.map((item) => (
-                <motion.div
-                  key={item.title}
-                  layout
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.4 }}
-                  className="portfolio-card group aspect-[16/10]"
-                >
-                  <img src={item.image} alt={item.title} />
-                  <div className="portfolio-card-overlay">
-                    <p className="text-[10px] tracking-[0.3em] text-foreground/60 uppercase font-body mb-1">
-                      {item.category}
-                    </p>
-                    <h3 className="text-xl font-semibold flex items-center gap-2">
-                      {item.title}
-                      <ArrowUpRight size={16} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </h3>
-                    <p className="text-sm text-muted-foreground font-body mt-1">
-                      {item.description}
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
-
-          {/* YouTube Section */}
-          <AnimatedSection>
-            <div className="mt-24 border border-border p-10 md:p-16 text-center">
-              <p className="text-xs tracking-[0.4em] text-muted-foreground mb-4 font-body uppercase">
-                Video Content
-              </p>
-              <h2 className="text-3xl md:text-5xl font-bold mb-6 leading-[0.9]">
-                Video <span className="text-foreground/50">Reels</span>
-              </h2>
-              <div className="w-16 h-px bg-foreground/30 mx-auto mb-8" />
-              <p className="text-muted-foreground font-body mb-10 max-w-md mx-auto">
-                Check out my latest cinematic edits and travel films on YouTube.
-              </p>
-              <a
-                href="https://www.youtube.com/@Freezxr"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-cinematic group"
-              >
-                Watch on YouTube
-                <ArrowUpRight size={16} className="ml-2 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </a>
-            </div>
-          </AnimatedSection>
+          ))}
         </div>
       </section>
+
+      {/* Lightbox */}
+      <AnimatePresence>
+        {lightbox && (
+          <motion.div
+            className="fixed inset-0 z-50 bg-background/95 flex items-center justify-center"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={closeLightbox}
+          >
+            <button
+              onClick={closeLightbox}
+              className="absolute top-6 right-6 text-foreground/60 hover:text-foreground transition-colors z-10"
+            >
+              <X size={28} />
+            </button>
+            <button
+              onClick={(e) => { e.stopPropagation(); navigateLightbox(-1); }}
+              className="absolute left-4 md:left-8 text-foreground/60 hover:text-foreground transition-colors z-10"
+            >
+              <ChevronLeft size={36} />
+            </button>
+            <button
+              onClick={(e) => { e.stopPropagation(); navigateLightbox(1); }}
+              className="absolute right-4 md:right-8 text-foreground/60 hover:text-foreground transition-colors z-10"
+            >
+              <ChevronRight size={36} />
+            </button>
+            <motion.img
+              key={`${lightbox.catIdx}-${lightbox.imgIdx}`}
+              src={categories[lightbox.catIdx].images[lightbox.imgIdx].src}
+              alt={categories[lightbox.catIdx].images[lightbox.imgIdx].alt}
+              className="max-w-[90vw] max-h-[85vh] object-contain"
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              onClick={(e) => e.stopPropagation()}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
