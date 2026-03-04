@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
@@ -19,14 +18,6 @@ const stats = [
 ];
 
 const Index = () => {
-  const heroVideoRef = useRef<HTMLVideoElement | null>(null);
-
-  useEffect(() => {
-    if (heroVideoRef.current) {
-      heroVideoRef.current.playbackRate = 0.6;
-    }
-  }, []);
-
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Section with Mountain Background */}
@@ -187,25 +178,23 @@ const Index = () => {
       <section className="relative w-full">
         <AnimatedSection>
           <div className="relative aspect-video max-h-[80vh] w-full overflow-hidden bg-card">
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              ref={heroVideoRef}
-              className="w-full h-full object-cover"
-              style={{ filter: "grayscale(100%)" }}
-              poster={heroMountains}
-            >
-              <source src="https://files.fm/f/hxr7qfjmfr" type="video/mp4" />
-            </video>
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-            <div className="absolute bottom-8 left-8 md:bottom-12 md:left-12">
+            <div className="w-full h-full">
+              <iframe
+                className="w-full h-full border-0"
+                style={{ filter: "grayscale(100%)" }}
+                src="https://www.youtube.com/embed/8SpFFfVFDLc?autoplay=1&mute=1&loop=1&playlist=8SpFFfVFDLc&controls=0&rel=0&modestbranding=1&playsinline=1"
+                title="FilmGuyFelipe cinematic reel"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent pointer-events-none" />
+            <div className="absolute bottom-8 left-8 md:bottom-12 md:left-12 pointer-events-none">
               <p className="text-[10px] tracking-[0.3em] uppercase text-foreground/60 font-body mb-2">
                 Cinematic Reel
               </p>
               <p className="text-xs text-muted-foreground font-body">
-                Add your video URL in the code to activate autoplay
+                Always-on loop of my latest work.
               </p>
             </div>
           </div>
