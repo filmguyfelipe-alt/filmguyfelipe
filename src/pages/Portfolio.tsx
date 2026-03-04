@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
+import bgWedding from "@/assets/bg-wedding.jpg";
 
 interface PortfolioImage {
   src: string;
@@ -94,9 +95,29 @@ const Portfolio = () => {
     setLightbox({ catIdx: item.catIdx, imgIdx: item.imgIdx });
   };
 
+  // Keyboard navigation for lightbox
+  useEffect(() => {
+    if (!lightbox) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") navigateLightbox(-1);
+      if (e.key === "ArrowRight") navigateLightbox(1);
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [lightbox, currentFlatIndex]);
+
   return (
-    <div className="min-h-screen bg-background pt-20">
-      <section className="section-padding">
+    <div className="min-h-screen bg-background pt-20 relative">
+      <img
+        src={bgWedding}
+        alt=""
+        className="absolute top-0 left-0 w-full h-[50vh] object-cover"
+        style={{ filter: "grayscale(100%) brightness(0.08)" }}
+      />
+      <div className="absolute top-0 left-0 w-full h-[50vh] bg-gradient-to-b from-background/60 to-background" />
+
+      <section className="section-padding relative z-10">
         <div className="max-w-7xl mx-auto">
           <AnimatedSection>
             <p className="text-xs tracking-[0.4em] text-muted-foreground mb-4 font-body uppercase">
@@ -130,7 +151,9 @@ const Portfolio = () => {
                         src={img.src}
                         alt={img.alt}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                        loading="lazy"
+                        loading={imgIdx < 4 ? "eager" : "lazy"}
+                        decoding="async"
+                        style={{ imageRendering: "auto" }}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                     </motion.div>
@@ -142,11 +165,11 @@ const Portfolio = () => {
         </div>
       </section>
 
-      {/* Lightbox */}
+      {/* Lightbox - Full Screen */}
       <AnimatePresence>
         {lightbox && (
           <motion.div
-            className="fixed inset-0 z-50 bg-background/95 flex items-center justify-center"
+            className="fixed inset-0 z-50 bg-black flex items-center justify-center"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -154,27 +177,27 @@ const Portfolio = () => {
           >
             <button
               onClick={closeLightbox}
-              className="absolute top-6 right-6 text-foreground/60 hover:text-foreground transition-colors z-10"
+              className="absolute top-6 right-6 text-white/60 hover:text-white transition-colors z-10"
             >
               <X size={28} />
             </button>
             <button
               onClick={(e) => { e.stopPropagation(); navigateLightbox(-1); }}
-              className="absolute left-4 md:left-8 text-foreground/60 hover:text-foreground transition-colors z-10"
+              className="absolute left-4 md:left-8 text-white/60 hover:text-white transition-colors z-10"
             >
-              <ChevronLeft size={36} />
+              <ChevronLeft size={40} />
             </button>
             <button
               onClick={(e) => { e.stopPropagation(); navigateLightbox(1); }}
-              className="absolute right-4 md:right-8 text-foreground/60 hover:text-foreground transition-colors z-10"
+              className="absolute right-4 md:right-8 text-white/60 hover:text-white transition-colors z-10"
             >
-              <ChevronRight size={36} />
+              <ChevronRight size={40} />
             </button>
             <motion.img
               key={`${lightbox.catIdx}-${lightbox.imgIdx}`}
               src={categories[lightbox.catIdx].images[lightbox.imgIdx].src}
               alt={categories[lightbox.catIdx].images[lightbox.imgIdx].alt}
-              className="w-auto h-auto max-w-[96vw] max-h-[96vh] object-contain"
+              className="max-w-[95vw] max-h-[95vh] object-contain select-none"
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}

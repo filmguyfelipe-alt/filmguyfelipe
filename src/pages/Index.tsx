@@ -174,20 +174,19 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Cinematic Video Section */}
+      {/* Cinematic Looping Video */}
       <section className="relative w-full">
         <AnimatedSection>
           <div className="relative aspect-video max-h-[80vh] w-full overflow-hidden bg-card">
-            <div className="w-full h-full">
-              <iframe
-                className="w-full h-full border-0"
-                style={{ filter: "grayscale(100%)" }}
-                src="https://www.youtube.com/embed/8SpFFfVFDLc?autoplay=1&mute=1&loop=1&playlist=8SpFFfVFDLc&controls=0&rel=0&modestbranding=1&playsinline=1"
-                title="FilmGuyFelipe cinematic reel"
-                allow="autoplay; encrypted-media; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full h-full object-cover"
+              style={{ filter: "grayscale(100%)" }}
+              src="/reel.mp4"
+            />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent pointer-events-none" />
             <div className="absolute bottom-8 left-8 md:bottom-12 md:left-12 pointer-events-none">
               <p className="text-[10px] tracking-[0.3em] uppercase text-foreground/60 font-body mb-2">

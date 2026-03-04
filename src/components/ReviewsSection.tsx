@@ -80,12 +80,6 @@ const ReviewsSection = () => {
             </AnimatedSection>
           ))}
         </div>
-
-        <AnimatedSection>
-          <p className="text-center text-xs text-muted-foreground font-body mt-8">
-            Edit the <code className="text-foreground/70">testimonials</code> array in ReviewsSection.tsx to customize
-          </p>
-        </AnimatedSection>
       </div>
     </section>
   );

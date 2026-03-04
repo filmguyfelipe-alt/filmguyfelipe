@@ -99,8 +99,7 @@ const About = () => {
                 <div className="border border-border p-6 hover:border-foreground/20 transition-colors duration-500">
                   <h3 className="text-lg font-semibold mb-2">Diving</h3>
                   <p className="text-sm text-muted-foreground font-body">
-                    1m springboard specialist — 13th in the Michigan Division 3 1m Diving Finals and ranked #1 in my
-                    region.
+                    3x State Finalist and 1m springboard specialist — finished 13th in the Michigan Division 3 1m Diving Finals and ranked #1 in my region.
                   </p>
                 </div>
                 <div className="border border-border p-6 hover:border-foreground/20 transition-colors duration-500">
@@ -121,7 +120,7 @@ const About = () => {
                 <div className="h-full border border-border overflow-hidden">
                   <img
                     src="/diving-career.png"
-                    alt="Isaac Winn on the diving board during competition"
+                    alt="Isaac Winn at diving competition — 13th in Michigan D3 Finals"
                     className="w-full h-full object-cover"
                     style={{ filter: "grayscale(100%)" }}
                   />
