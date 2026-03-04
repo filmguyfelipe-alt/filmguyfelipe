@@ -1,73 +1,56 @@
-# Welcome to your Lovable project
+# FilmGuyFelipe portfolio (Vite + React)
 
-## Project info
+This repo contains the FilmGuyFelipe portfolio site, built with **Vite**, **React**, **TypeScript**, **Tailwind CSS**, and **shadcn-ui**.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+For a detailed architecture overview and migration notes from Lovable.dev, see **`cursor-migration.md`** in the project root.
 
-## How can I edit this code?
+## Tech stack
 
-There are several ways of editing your application.
+- Vite + React 18 + TypeScript
+- Tailwind CSS + shadcn-ui (Radix-based UI components)
+- React Router (`react-router-dom`)
+- TanStack Query
+- Framer Motion
 
-**Use Lovable**
+## Getting started (local development)
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+### Prerequisites
 
-Changes made via Lovable will be committed automatically to this repo.
+- Node.js 18+ (Node 20 LTS recommended)
+- npm
 
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+### Install dependencies
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+npm ci
+```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+If you prefer, you can use:
 
-# Step 3: Install the necessary dependencies.
-npm i
+```sh
+npm install
+```
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+### Start the dev server
+
+```sh
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Then open `http://localhost:5173` in your browser.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Scripts
 
-**Use GitHub Codespaces**
+- `npm run dev` – start the Vite dev server
+- `npm run build` – create a production build in `dist/`
+- `npm run preview` – preview the production build locally
+- `npm run lint` – run ESLint
+- `npm test` / `npm run test:watch` – run Vitest tests
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Deployment
 
-## What technologies are used for this project?
+This is a client-side rendered SPA. To deploy:
 
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+1. Run `npm run build`
+2. Deploy the `dist/` folder to your static host (Netlify, Vercel, Cloudflare Pages, etc.)
+3. Configure a **SPA fallback** so that all routes serve `index.html` (e.g. `/* /index.html 200` on Netlify)
