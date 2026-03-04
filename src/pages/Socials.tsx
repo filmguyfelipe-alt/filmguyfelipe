@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import AnimatedSection from "@/components/AnimatedSection";
+import heroMountains from "@/assets/hero-mountains.jpg";
 
 const platforms = [
   {
@@ -8,7 +9,6 @@ const platforms = [
     handle: "@freezxr1751",
     url: "https://www.youtube.com/@freezxr1751",
     color: "hover:border-red-500/50",
-    embedUrl: "https://www.youtube.com/embed?listType=user_uploads&list=freezxr1751",
     description: "Cinematic travel films, showreels, and behind-the-scenes content.",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6">
@@ -58,7 +58,13 @@ const platforms = [
 const Socials = () => {
   return (
     <div className="min-h-screen bg-background pt-20 relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 opacity-40 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.05),_transparent_60%),_radial-gradient(circle_at_bottom,_rgba(255,255,255,0.06),_transparent_60%)]" />
+      <img
+        src={heroMountains}
+        alt=""
+        className="absolute inset-0 w-full h-full object-cover"
+        style={{ filter: "grayscale(100%) brightness(0.06)" }}
+      />
+      <div className="absolute inset-0 bg-background/85" />
       <section className="section-padding relative z-10">
         <div className="max-w-7xl mx-auto">
           <AnimatedSection>
@@ -124,12 +130,6 @@ const Socials = () => {
                 />
               </div>
             </div>
-          </AnimatedSection>
-
-          <AnimatedSection delay={0.4}>
-            <p className="text-center text-xs text-muted-foreground font-body mt-10">
-              Content updates automatically when you post to these platforms
-            </p>
           </AnimatedSection>
         </div>
       </section>

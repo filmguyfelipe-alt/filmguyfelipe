@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import AnimatedSection from "@/components/AnimatedSection";
+import bgWedding from "@/assets/bg-wedding.jpg";
 
 type DayStatus = "available" | "booked" | "limited";
 
@@ -74,8 +75,15 @@ const CalendarPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background pt-20">
-      <section className="section-padding">
+    <div className="min-h-screen bg-background pt-20 relative overflow-hidden">
+      <img
+        src={bgWedding}
+        alt=""
+        className="absolute inset-0 w-full h-full object-cover"
+        style={{ filter: "grayscale(100%) brightness(0.06)" }}
+      />
+      <div className="absolute inset-0 bg-background/85" />
+      <section className="section-padding relative z-10">
         <div className="max-w-4xl mx-auto">
           <AnimatedSection>
             <p className="text-xs tracking-[0.4em] text-muted-foreground mb-4 font-body uppercase">
@@ -106,7 +114,7 @@ const CalendarPage = () => {
           </AnimatedSection>
 
           <AnimatedSection delay={0.2}>
-            <div className="border border-border p-6 md:p-10">
+            <div className="border border-border p-6 md:p-10 bg-card/40 backdrop-blur-sm">
               <div className="flex items-center justify-between mb-8">
                 <button onClick={prevMonth} className="text-muted-foreground hover:text-foreground transition-colors text-sm font-body">
                   ← Prev
@@ -147,12 +155,6 @@ const CalendarPage = () => {
                 })}
               </div>
             </div>
-          </AnimatedSection>
-
-          <AnimatedSection delay={0.3}>
-            <p className="text-center text-xs text-muted-foreground font-body mt-8">
-              To customize dates, edit the <code className="text-foreground/70">initialBookedDays</code> array in CalendarPage.tsx
-            </p>
           </AnimatedSection>
         </div>
       </section>
