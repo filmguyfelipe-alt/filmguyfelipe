@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
@@ -18,6 +19,14 @@ const stats = [
 ];
 
 const Index = () => {
+  const heroVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    if (heroVideoRef.current) {
+      heroVideoRef.current.playbackRate = 0.6;
+    }
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Section with Mountain Background */}
@@ -178,23 +187,17 @@ const Index = () => {
       <section className="relative w-full">
         <AnimatedSection>
           <div className="relative aspect-video max-h-[80vh] w-full overflow-hidden bg-card">
-            {/* 
-              REPLACE THE VIDEO URL BELOW WITH YOUR DIRECT VIDEO FILE URL
-              The files.fm link (https://files.fm/u/hj2qnmt433) is a sharing page, not a direct file.
-              Download your video from that link and either:
-              1. Host it on a CDN and paste the direct .mp4 URL below
-              2. Place the file in the /public folder and use "/your-video.mp4"
-            */}
             <video
               autoPlay
               loop
               muted
               playsInline
+              ref={heroVideoRef}
               className="w-full h-full object-cover"
+              style={{ filter: "grayscale(100%)" }}
               poster={heroMountains}
             >
-              {/* Add your direct video URL here */}
-              {/* <source src="YOUR_DIRECT_VIDEO_URL.mp4" type="video/mp4" /> */}
+              <source src="https://files.fm/f/hxr7qfjmfr" type="video/mp4" />
             </video>
             <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
             <div className="absolute bottom-8 left-8 md:bottom-12 md:left-12">

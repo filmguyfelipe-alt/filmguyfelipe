@@ -57,8 +57,9 @@ const platforms = [
 
 const Socials = () => {
   return (
-    <div className="min-h-screen bg-background pt-20">
-      <section className="section-padding">
+    <div className="min-h-screen bg-background pt-20 relative overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 opacity-40 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.05),_transparent_60%),_radial-gradient(circle_at_bottom,_rgba(255,255,255,0.06),_transparent_60%)]" />
+      <section className="section-padding relative z-10">
         <div className="max-w-7xl mx-auto">
           <AnimatedSection>
             <p className="text-xs tracking-[0.4em] text-muted-foreground mb-4 font-body uppercase">
@@ -104,19 +105,19 @@ const Socials = () => {
             ))}
           </div>
 
-          {/* YouTube Embed */}
+          {/* Featured Short Film */}
           <AnimatedSection delay={0.3}>
             <div className="mt-20 border border-border p-6 md:p-10">
               <p className="text-xs tracking-[0.4em] text-muted-foreground mb-4 font-body uppercase">
-                Latest Videos
+                Latest Short Film
               </p>
               <h2 className="text-3xl md:text-5xl font-bold mb-8 leading-[0.9]">
-                YouTube <span className="text-foreground/50">Channel</span>
+                YouTube <span className="text-foreground/50">Screening</span>
               </h2>
               <div className="aspect-video w-full">
                 <iframe
-                  src="https://www.youtube.com/embed?listType=user_uploads&list=freezxr1751"
-                  title="YouTube Channel"
+                  src="https://www.youtube.com/embed/111WQByjLr8?si=_GUI_KM5b5p4p_6s"
+                  title="Latest short film by FilmGuyFelipe"
                   className="w-full h-full border-0"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen

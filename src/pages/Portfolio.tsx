@@ -129,11 +129,8 @@ const Portfolio = () => {
                       <img
                         src={img.src}
                         alt={img.alt}
-                        className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                         loading="lazy"
-                        style={{ filter: "grayscale(100%)" }}
-                        onMouseEnter={(e) => (e.currentTarget.style.filter = "grayscale(30%)")}
-                        onMouseLeave={(e) => (e.currentTarget.style.filter = "grayscale(100%)")}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                     </motion.div>
@@ -177,7 +174,7 @@ const Portfolio = () => {
               key={`${lightbox.catIdx}-${lightbox.imgIdx}`}
               src={categories[lightbox.catIdx].images[lightbox.imgIdx].src}
               alt={categories[lightbox.catIdx].images[lightbox.imgIdx].alt}
-              className="max-w-[90vw] max-h-[85vh] object-contain"
+              className="w-auto h-auto max-w-[96vw] max-h-[96vh] object-contain"
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}

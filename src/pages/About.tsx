@@ -96,15 +96,30 @@ const About = () => {
             <div className="w-16 h-px bg-foreground/30 mb-8" />
             <div className="space-y-4">
               <div className="border border-border p-6 hover:border-foreground/20 transition-colors duration-500">
+                <h3 className="text-lg font-semibold mb-2">Diving</h3>
+                <p className="text-sm text-muted-foreground font-body mb-3">
+                  1m springboard specialist — 13th in the Michigan Division 3 1m Diving Finals and ranked
+                  #1 in my region.
+                </p>
+                <img
+                  src="/diving-career.png"
+                  alt="Isaac Winn on the diving board during competition"
+                  className="w-full mt-4 rounded-sm object-cover"
+                  style={{ filter: "grayscale(100%)" }}
+                />
+              </div>
+              <div className="border border-border p-6 hover:border-foreground/20 transition-colors duration-500">
                 <h3 className="text-lg font-semibold mb-2">Track & Field</h3>
                 <p className="text-sm text-muted-foreground font-body">
-                  2 years — Specializing in High Jump
+                  2 years — focusing on High Jump and explosive power that translates directly into my action
+                  sports work.
                 </p>
               </div>
               <div className="border border-border p-6 hover:border-foreground/20 transition-colors duration-500">
                 <h3 className="text-lg font-semibold mb-2">Varsity Football</h3>
                 <p className="text-sm text-muted-foreground font-body">
-                  2 years on the varsity squad
+                  2 years on the varsity squad, sharpening timing, anticipation, and game awareness — all
+                  skills that help me capture peak moments through the lens.
                 </p>
               </div>
             </div>

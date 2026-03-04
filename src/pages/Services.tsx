@@ -105,9 +105,10 @@ const packages = [
 const dealOfTheWeek = {
   title: "Deal of the Week",
   subtitle: "Limited Time Offer",
-  description: "Book a full wedding photography + videography package and receive a FREE drone aerial session. Perfect for capturing your special day from every angle.",
-  originalPrice: "$1,500",
-  dealPrice: "$1,100",
+  description:
+    "Book a full wedding photography + videography package at a bundled rate designed to cover every moment of your day from prep to final send-off.",
+  originalPrice: "$3,000",
+  dealPrice: "$2,500",
   validUntil: "Limited availability — book now!",
 };
 // ===== END CUSTOMIZABLE SECTION =====
