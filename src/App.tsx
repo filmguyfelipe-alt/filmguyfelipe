@@ -13,6 +13,7 @@ import Services from "./pages/Services";
 import Contact from "./pages/Contact";
 import ActivityFeed from "./pages/ActivityFeed";
 import CalendarPage from "./pages/CalendarPage";
+import Socials from "./pages/Socials";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -33,6 +34,7 @@ const App = () => (
           <Route path="/contact" element={<Contact />} />
           <Route path="/feed" element={<ActivityFeed />} />
           <Route path="/calendar" element={<CalendarPage />} />
+          <Route path="/socials" element={<Socials />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer />

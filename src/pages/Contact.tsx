@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mail, Phone, Instagram, Facebook, Youtube, ArrowRight, Send } from "lucide-react";
+import { Mail, Phone, Instagram, Facebook, Youtube, Send } from "lucide-react";
 import { motion } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
 import AnimatedSection from "@/components/AnimatedSection";
@@ -15,9 +15,15 @@ const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    // Build mailto link to send email directly
+    const subject = encodeURIComponent(`New Inquiry from ${form.name} — ${form.projectType || "General"}`);
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nEmail: ${form.email}\nProject Type: ${form.projectType}\n\nMessage:\n${form.message}`
+    );
+    window.open(`mailto:filmguyfelipe@gmail.com?subject=${subject}&body=${body}`, "_self");
     toast({
-      title: "Message sent!",
-      description: "Thanks for reaching out. I'll get back to you soon.",
+      title: "Opening your email client!",
+      description: "Your message details have been pre-filled. Just hit send!",
     });
     setForm({ name: "", email: "", projectType: "", message: "" });
   };
@@ -29,12 +35,12 @@ const Contact = () => {
           <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V9.05a8.16 8.16 0 004.76 1.52V7.12a4.82 4.82 0 01-1-.43z" />
         </svg>
       ),
-      href: "https://www.tiktok.com/@filmguyfelipe",
+      href: "https://www.tiktok.com/@.filmguyfelipe",
       label: "TikTok",
     },
-    { icon: <Instagram size={20} />, href: "https://www.instagram.com/filmguyfelipe", label: "Instagram" },
-    { icon: <Facebook size={20} />, href: "https://www.facebook.com/filmguyfelipe", label: "Facebook" },
-    { icon: <Youtube size={20} />, href: "https://www.youtube.com/@Freezxr", label: "YouTube" },
+    { icon: <Instagram size={20} />, href: "https://www.instagram.com/winnportraits/", label: "Instagram" },
+    { icon: <Facebook size={20} />, href: "https://www.facebook.com/profile.php?id=100087364050274", label: "Facebook" },
+    { icon: <Youtube size={20} />, href: "https://www.youtube.com/@freezxr1751", label: "YouTube" },
   ];
 
   return (
@@ -159,6 +165,9 @@ const Contact = () => {
                 Send Message
                 <Send size={14} className="ml-2" />
               </motion.button>
+              <p className="text-[10px] text-muted-foreground/60 font-body text-center">
+                This will open your email client with the message pre-filled
+              </p>
             </form>
           </AnimatedSection>
         </div>
