@@ -174,26 +174,35 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Cinematic Looping Video */}
+      {/* Cinematic Video Section */}
       <section className="relative w-full">
         <AnimatedSection>
           <div className="relative aspect-video max-h-[80vh] w-full overflow-hidden bg-card">
+            {/* 
+              REPLACE THE VIDEO URL BELOW WITH YOUR DIRECT VIDEO FILE URL
+              The files.fm link (https://files.fm/u/hj2qnmt433) is a sharing page, not a direct file.
+              Download your video from that link and either:
+              1. Host it on a CDN and paste the direct .mp4 URL below
+              2. Place the file in the /public folder and use "/your-video.mp4"
+            */}
             <video
               autoPlay
               loop
               muted
               playsInline
               className="w-full h-full object-cover"
-              style={{ filter: "grayscale(100%)" }}
-              src="/reel.mp4"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent pointer-events-none" />
-            <div className="absolute bottom-8 left-8 md:bottom-12 md:left-12 pointer-events-none">
+              poster={heroMountains}
+            >
+              {/* Add your direct video URL here */}
+              {/* <source src="YOUR_DIRECT_VIDEO_URL.mp4" type="video/mp4" /> */}
+            </video>
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+            <div className="absolute bottom-8 left-8 md:bottom-12 md:left-12">
               <p className="text-[10px] tracking-[0.3em] uppercase text-foreground/60 font-body mb-2">
                 Cinematic Reel
               </p>
               <p className="text-xs text-muted-foreground font-body">
-                Always-on loop of my latest work.
+                Add your video URL in the code to activate autoplay
               </p>
             </div>
           </div>

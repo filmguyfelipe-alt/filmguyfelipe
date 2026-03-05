@@ -94,37 +94,18 @@ const About = () => {
               <span className="text-foreground/50">Athlete</span>
             </h2>
             <div className="w-16 h-px bg-foreground/30 mb-8" />
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-stretch">
-              <div className="space-y-4 flex-1">
-                <div className="border border-border p-6 hover:border-foreground/20 transition-colors duration-500">
-                  <h3 className="text-lg font-semibold mb-2">Diving</h3>
-                  <p className="text-sm text-muted-foreground font-body">
-                    3x State Finalist and 1m springboard specialist — finished 13th in the Michigan Division 3 1m Diving Finals and ranked #1 in my region.
-                  </p>
-                </div>
-                <div className="border border-border p-6 hover:border-foreground/20 transition-colors duration-500">
-                  <h3 className="text-lg font-semibold mb-2">Track & Field</h3>
-                  <p className="text-sm text-muted-foreground font-body">
-                    2 years focusing on High Jump, building the explosiveness that shows up in my action-sports work.
-                  </p>
-                </div>
-                <div className="border border-border p-6 hover:border-foreground/20 transition-colors duration-500">
-                  <h3 className="text-lg font-semibold mb-2">Varsity Football</h3>
-                  <p className="text-sm text-muted-foreground font-body">
-                    2 years on the varsity squad, sharpening timing, anticipation, and game awareness — all skills that
-                    help me capture peak moments through the lens.
-                  </p>
-                </div>
+            <div className="space-y-4">
+              <div className="border border-border p-6 hover:border-foreground/20 transition-colors duration-500">
+                <h3 className="text-lg font-semibold mb-2">Track & Field</h3>
+                <p className="text-sm text-muted-foreground font-body">
+                  2 years — Specializing in High Jump
+                </p>
               </div>
-              <div className="lg:w-72 xl:w-80 self-center lg:self-stretch">
-                <div className="h-full border border-border overflow-hidden">
-                  <img
-                    src="/diving-career.png"
-                    alt="Isaac Winn at diving competition — 13th in Michigan D3 Finals"
-                    className="w-full h-full object-cover"
-                    style={{ filter: "grayscale(100%)" }}
-                  />
-                </div>
+              <div className="border border-border p-6 hover:border-foreground/20 transition-colors duration-500">
+                <h3 className="text-lg font-semibold mb-2">Varsity Football</h3>
+                <p className="text-sm text-muted-foreground font-body">
+                  2 years on the varsity squad
+                </p>
               </div>
             </div>
           </AnimatedSection>

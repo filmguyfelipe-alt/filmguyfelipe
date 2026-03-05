@@ -4,7 +4,6 @@ import { Camera, Video, Plane, Share2, ArrowRight, Check, Send, Sparkles } from 
 import { motion } from "framer-motion";
 import AnimatedSection from "@/components/AnimatedSection";
 import bgSports from "@/assets/bg-sports.jpg";
-import bgWedding from "@/assets/bg-wedding.jpg";
 import { useToast } from "@/hooks/use-toast";
 
 const serviceCategories = [
@@ -106,10 +105,9 @@ const packages = [
 const dealOfTheWeek = {
   title: "Deal of the Week",
   subtitle: "Limited Time Offer",
-  description:
-    "Book a full wedding photography + videography package at a bundled rate — every moment covered from prep to final send-off.",
-  originalPrice: "$3,000",
-  dealPrice: "$2,500",
+  description: "Book a full wedding photography + videography package and receive a FREE drone aerial session. Perfect for capturing your special day from every angle.",
+  originalPrice: "$1,500",
+  dealPrice: "$1,100",
   validUntil: "Limited availability — book now!",
 };
 // ===== END CUSTOMIZABLE SECTION =====
@@ -125,29 +123,16 @@ const Services = () => {
 
   const handleQuoteSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Quote Request from ${quoteForm.name} — ${quoteForm.projectType || "General"}`);
-    const body = encodeURIComponent(
-      `Name: ${quoteForm.name}\nEmail: ${quoteForm.email}\nProject Type: ${quoteForm.projectType}\n\nDetails:\n${quoteForm.details}`
-    );
-    window.open(`mailto:filmguyfelipe@gmail.com?subject=${subject}&body=${body}`, "_self");
     toast({
-      title: "Opening your email client!",
-      description: "Your quote request details have been pre-filled.",
+      title: "Quote request sent!",
+      description: "I'll get back to you with a custom quote soon.",
     });
     setQuoteForm({ name: "", email: "", projectType: "", details: "" });
   };
 
   return (
-    <div className="min-h-screen bg-background pt-20 relative">
-      <img
-        src={bgWedding}
-        alt=""
-        className="absolute top-0 left-0 w-full h-[50vh] object-cover"
-        style={{ filter: "grayscale(100%) brightness(0.06)" }}
-      />
-      <div className="absolute top-0 left-0 w-full h-[50vh] bg-gradient-to-b from-background/50 to-background" />
-
-      <section className="section-padding relative z-10">
+    <div className="min-h-screen bg-background pt-20">
+      <section className="section-padding">
         <div className="max-w-7xl mx-auto">
           <AnimatedSection>
             <p className="text-xs tracking-[0.4em] text-muted-foreground mb-4 font-body uppercase">

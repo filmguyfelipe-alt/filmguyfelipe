@@ -3,7 +3,6 @@ import { Mail, Phone, Instagram, Facebook, Youtube, Send } from "lucide-react";
 import { motion } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
 import AnimatedSection from "@/components/AnimatedSection";
-import bgSports from "@/assets/bg-sports.jpg";
 
 const Contact = () => {
   const { toast } = useToast();
@@ -16,6 +15,7 @@ const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    // Build mailto link to send email directly
     const subject = encodeURIComponent(`New Inquiry from ${form.name} — ${form.projectType || "General"}`);
     const body = encodeURIComponent(
       `Name: ${form.name}\nEmail: ${form.email}\nProject Type: ${form.projectType}\n\nMessage:\n${form.message}`
@@ -44,15 +44,8 @@ const Contact = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background pt-20 relative overflow-hidden">
-      <img
-        src={bgSports}
-        alt=""
-        className="absolute inset-0 w-full h-full object-cover"
-        style={{ filter: "grayscale(100%) brightness(0.06)" }}
-      />
-      <div className="absolute inset-0 bg-background/85" />
-      <section className="section-padding relative z-10">
+    <div className="min-h-screen bg-background pt-20">
+      <section className="section-padding">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 lg:gap-24">
           <AnimatedSection>
             <p className="text-xs tracking-[0.4em] text-muted-foreground mb-4 font-body uppercase">
@@ -113,7 +106,7 @@ const Contact = () => {
 
           {/* Contact Form */}
           <AnimatedSection delay={0.2}>
-            <form onSubmit={handleSubmit} className="space-y-8 border border-border p-8 md:p-10 bg-card/40 backdrop-blur-sm">
+            <form onSubmit={handleSubmit} className="space-y-8 border border-border p-8 md:p-10">
               <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground font-body mb-2">Send a Message</p>
               {[
                 { label: "Name", type: "text", key: "name" as const },
